@@ -1,0 +1,13 @@
+# Phase 1 / Phase 2 training dependencies for the Blotto Poker bot.
+#
+# Tested with Python 3.11+ on macOS (M-series, MPS backend) and
+# Linux/Windows (CPU or CUDA). PyTorch's MPS backend gives roughly
+# discrete-GPU-class throughput on M3 Max for our small networks.
+#
+# Install:
+#   python3 -m venv .venv
+#   source .venv/bin/activate    # or .venv\Scripts\activate on Windows
+#   pip install -r bot/training/requirements.txt
+torch>=2.2,<3
+numpy>=1.26
+tqdm>=4.66

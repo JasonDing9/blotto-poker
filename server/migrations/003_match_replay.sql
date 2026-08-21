@@ -1,0 +1,14 @@
+-- Add a copy of the initial deal so finished matches can be replayed
+-- without keeping the live `Match` engine state around. The column is
+-- nullable so older rows (which never recorded a deal) still satisfy
+-- the schema; the replay viewer treats `initial_state_json IS NULL`
+-- the same as a 30-day-old archived match and shows a friendly
+-- "replay no longer available" message instead of crashing.
+--
+-- The state is stored as compact JSON of the full `GameState`
+-- shape at game start (deck order, both hands, starting player,
+-- empty lanes, the face-up card slot). Combined with the intent
+-- log already in `match_moves` this lets the client reconstruct
+-- every intermediate position deterministically by re-running the
+-- engine.
+ALTER TABLE matches ADD COLUMN initial_state_json TEXT;

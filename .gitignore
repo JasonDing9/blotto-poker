@@ -1,0 +1,62 @@
+# Dependencies
+node_modules/
+.npm-cache/
+
+# Build output
+dist/
+
+# Environment secrets — never commit these
+.env
+.env.local
+.env.*.local
+
+# SQLite local dev DB (production DB lives on Fly volume)
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+blotto.db*
+
+# Editor / OS junk
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+# Vitest + tsc caches
+.vitest-cache/
+.tsbuildinfo
+
+# Bot training artefacts (multi-GB self-play data + checkpoints).
+# We never commit these — they're regenerated from the data pipeline.
+bot/data/
+.venv/
+__pycache__/
+*.pyc
+*.npz
+*.pt
+
+# Local dev / runtime scratch directories
+.dev-data/
+.tmp/
+data/
+
+# Vite hot-reload scratch files
+vite.config.js.timestamp-*.mjs
+
+# npm pack output
+*.tgz
+
+# Cursor / VS Code workspace files (machine-specific paths)
+*.code-workspace
+
+# Private docs - never publish (belt-and-suspenders; the export already omits them)
+make-public.sh
+bot/EXPERIMENTS.md
+bot/EXPERIMENTS-REGISTRY.md
+bot/CONVENTIONS.md
+bot/MODELS.md
+bot/NEXT.md
+bot/CONCEPTS.md
+bot/README.md
+bot/training/README.md

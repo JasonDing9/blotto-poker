@@ -1,0 +1,31 @@
+# Litestream continuously replicates the SQLite database to Cloudflare R2.
+# It runs as a sidecar inside the Fly app (see docker-entrypoint.sh): on boot
+# it restores the DB from R2 if the local copy is missing, then streams every
+# write to R2 while the server runs.
+#
+# All connection values come from Fly secrets, so nothing sensitive lives in
+# this file or the repo. If LITESTREAM_R2_BUCKET is unset, the entrypoint skips
+# Litestream entirely and the app still boots (useful in dev / before setup).
+dbs:
+  - path: /data/blotto.sqlite3
+    replicas:
+      - type: s3
+        bucket: ${LITESTREAM_R2_BUCKET}
+        path: blotto
+        endpoint: ${LITESTREAM_R2_ENDPOINT}
+        # R2 ignores region but the S3 client requires one; "auto" is the
+        # Cloudflare-recommended value. If a deploy ever errors on region,
+        # try "us-east-1".
+        region: auto
+        access-key-id: ${LITESTREAM_R2_ACCESS_KEY_ID}
+        secret-access-key: ${LITESTREAM_R2_SECRET_ACCESS_KEY}
+        # Ship new writes at most once per minute (chosen to stay well inside
+        # R2's free-tier request quota, shared with other projects on the
+        # account). Lower later if a tighter recovery point is wanted.
+        sync-interval: 60s
+        # Take a fresh base snapshot daily and keep 7 days of history, so any
+        # point in the last week is restorable. The latest state is always
+        # restorable regardless of retention.
+        snapshot-interval: 24h
+        retention: 168h
+        retention-check-interval: 1h

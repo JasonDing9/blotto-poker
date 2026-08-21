@@ -1,0 +1,43 @@
+node_modules
+.npm-cache
+dist
+.git
+.gitignore
+.DS_Store
+.vscode
+.idea
+.cursor
+.cursorrules
+.recovered
+.recover.mjs
+*.log
+npm-debug.log*
+.env
+.env.*
+__tests__
+*.test.ts
+*.smoke-*.mjs
+agent-transcripts
+
+# Training artifacts + local data: not needed in the runtime image, and
+# they made the build context ~160 MB (slow uploads / builder timeouts).
+# Only the bot's *.ts source is needed for the client bundle.
+bot/data
+archive
+*.zst
+*.pt
+*.npz
+.venv
+__pycache__
+
+# Docs not needed in the runtime image (some also kept out of the public repo).
+bot/EXPERIMENTS.md
+bot/EXPERIMENTS-REGISTRY.md
+bot/CONVENTIONS.md
+bot/MODELS.md
+bot/NEXT.md
+bot/CONCEPTS.md
+bot/README.md
+bot/training/README.md
+make-public.sh
+TRAINING.md
